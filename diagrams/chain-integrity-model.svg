@@ -1,0 +1,116 @@
+<!--
+  DIAGRAM: chain-integrity-model.svg
+  TITLE: Authority Chain Structure — Chain Integrity Model
+  PURPOSE: Show the structural anatomy of a chain-integral derivation graph,
+           with scope containment represented visually as nested sets,
+           causal links as arrows with grant metadata annotations,
+           and lifecycle state as node colour coding.
+  RENDERING: SVG, 900×600 viewBox
+-->
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="600" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="450" y="36" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="bold">Chain Integrity Model — Authority Chain Structure</text>
+  <text x="450" y="56" text-anchor="middle" fill="#8b949e" font-size="11">Scope nesting · Causal links · Lifecycle state</text>
+
+  <!-- SCOPE CONTAINMENT nested rings (background visual) -->
+  <!-- Root scope — outermost -->
+  <ellipse cx="450" cy="330" rx="390" ry="200" fill="none" stroke="#1f6feb" stroke-width="1" stroke-dasharray="6,4" opacity="0.4"/>
+  <text x="75" y="175" fill="#1f6feb" font-size="10" opacity="0.7">scope(G_root)</text>
+
+  <!-- Orchestrator scope -->
+  <ellipse cx="450" cy="350" rx="290" ry="145" fill="none" stroke="#388bfd" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+  <text x="172" y="222" fill="#388bfd" font-size="10" opacity="0.7">scope(G_orch) ⊆ scope(G_root)</text>
+
+  <!-- SubAgent scope -->
+  <ellipse cx="450" cy="380" rx="175" ry="85" fill="none" stroke="#58a6ff" stroke-width="1" stroke-dasharray="3,3" opacity="0.4"/>
+  <text x="283" y="303" fill="#58a6ff" font-size="10" opacity="0.7">scope(G_sub) ⊆ scope(G_orch)</text>
+
+  <!-- NODES -->
+  <!-- Root Grant -->
+  <rect x="375" y="88" width="150" height="72" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="450" y="111" text-anchor="middle" fill="#3fb950" font-size="12" font-weight="bold">ROOT GRANT</text>
+  <text x="450" y="129" text-anchor="middle" fill="#8b949e" font-size="10">id: G_root</text>
+  <text x="450" y="145" text-anchor="middle" fill="#8b949e" font-size="10">delegated_from: ROOT</text>
+  <text x="450" y="158" text-anchor="middle" fill="#3fb950" font-size="9">● ACTIVE</text>
+
+  <!-- Orchestrator Grant -->
+  <rect x="135" y="238" width="150" height="80" rx="6" fill="#161b22" stroke="#388bfd" stroke-width="2"/>
+  <text x="210" y="259" text-anchor="middle" fill="#388bfd" font-size="12" font-weight="bold">ORCHESTRATOR</text>
+  <text x="210" y="275" text-anchor="middle" fill="#8b949e" font-size="10">id: G_orch</text>
+  <text x="210" y="289" text-anchor="middle" fill="#8b949e" font-size="10">from: G_root</text>
+  <text x="210" y="305" text-anchor="middle" fill="#3fb950" font-size="9">● ACTIVE</text>
+
+  <!-- SubAgent Grant -->
+  <rect x="375" y="238" width="150" height="80" rx="6" fill="#161b22" stroke="#388bfd" stroke-width="2"/>
+  <text x="450" y="259" text-anchor="middle" fill="#388bfd" font-size="12" font-weight="bold">SUB-AGENT</text>
+  <text x="450" y="275" text-anchor="middle" fill="#8b949e" font-size="10">id: G_sub</text>
+  <text x="450" y="289" text-anchor="middle" fill="#8b949e" font-size="10">from: G_orch</text>
+  <text x="450" y="305" text-anchor="middle" fill="#3fb950" font-size="9">● ACTIVE</text>
+
+  <!-- Tool Grant (Terminal) -->
+  <rect x="375" y="400" width="150" height="80" rx="6" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="450" y="421" text-anchor="middle" fill="#58a6ff" font-size="12" font-weight="bold">TOOL GRANT</text>
+  <text x="450" y="437" text-anchor="middle" fill="#8b949e" font-size="10">id: G_tool</text>
+  <text x="450" y="451" text-anchor="middle" fill="#8b949e" font-size="10">from: G_sub</text>
+  <text x="450" y="467" text-anchor="middle" fill="#3fb950" font-size="9">● ACTIVE</text>
+
+  <!-- Revoked Grant (sibling) -->
+  <rect x="615" y="238" width="150" height="80" rx="6" fill="#161b22" stroke="#da3633" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="690" y="259" text-anchor="middle" fill="#da3633" font-size="12" font-weight="bold">REVOKED</text>
+  <text x="690" y="275" text-anchor="middle" fill="#8b949e" font-size="10">id: G_rev</text>
+  <text x="690" y="289" text-anchor="middle" fill="#8b949e" font-size="10">from: G_root</text>
+  <text x="690" y="305" text-anchor="middle" fill="#da3633" font-size="9">✕ REVOKED</text>
+
+  <!-- DERIVATION ARROWS -->
+  <!-- Root → Orchestrator -->
+  <line x1="410" y1="160" x2="260" y2="238" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="310" y="195" fill="#3fb950" font-size="9" transform="rotate(-25, 310, 195)">derive</text>
+
+  <!-- Root → SubAgent -->
+  <line x1="450" y1="160" x2="450" y2="238" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="456" y="202" fill="#3fb950" font-size="9">derive</text>
+
+  <!-- Root → Revoked -->
+  <line x1="490" y1="160" x2="640" y2="238" stroke="#da3633" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowRed)"/>
+  <text x="578" y="195" fill="#da3633" font-size="9" transform="rotate(25, 578, 195)">derive</text>
+
+  <!-- SubAgent → Tool -->
+  <line x1="450" y1="318" x2="450" y2="400" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <text x="456" y="362" fill="#388bfd" font-size="9">derive</text>
+
+  <!-- CAUSAL TRACE annotations -->
+  <text x="20" y="510" fill="#8b949e" font-size="10">CausalTrace(G_tool) = {G_sub, G_orch, G_root}</text>
+  <text x="20" y="528" fill="#8b949e" font-size="10">Derived(G_root) = {G_orch, G_sub, G_tool, G_rev}</text>
+  <text x="20" y="546" fill="#da3633" font-size="10">revoke(G_root) → all descendants REVOKED atomically</text>
+
+  <!-- LEGEND -->
+  <rect x="650" y="380" width="230" height="130" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="765" y="400" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="bold">Legend</text>
+  <rect x="662" y="412" width="12" height="12" fill="none" stroke="#3fb950" stroke-width="2"/>
+  <text x="682" y="423" fill="#e6edf3" font-size="10">Root / Active grant</text>
+  <rect x="662" y="430" width="12" height="12" fill="none" stroke="#388bfd" stroke-width="2"/>
+  <text x="682" y="441" fill="#e6edf3" font-size="10">Derived active grant</text>
+  <rect x="662" y="448" width="12" height="12" fill="none" stroke="#da3633" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="682" y="459" fill="#e6edf3" font-size="10">Revoked grant</text>
+  <line x1="662" y1="472" x2="674" y2="472" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="682" y="476" fill="#e6edf3" font-size="10">Derivation edge</text>
+  <ellipse cx="668" cy="494" rx="6" ry="4" fill="none" stroke="#1f6feb" stroke-width="1" stroke-dasharray="3,2" opacity="0.8"/>
+  <text x="682" y="498" fill="#e6edf3" font-size="10">Scope boundary</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#da3633"/>
+    </marker>
+  </defs>
+</svg>

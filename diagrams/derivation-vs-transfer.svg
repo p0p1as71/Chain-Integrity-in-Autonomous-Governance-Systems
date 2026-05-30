@@ -1,0 +1,104 @@
+<!--
+  DIAGRAM: derivation-vs-transfer.svg
+  TITLE: Derivation vs. Transfer — The Structural Distinction
+  PURPOSE: Side-by-side comparison of transfer-based (left) and derivation-based (right)
+           authority models, illustrating what revocation achieves in each model.
+  RENDERING: SVG, 900×500 viewBox
+-->
+<svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="500" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="450" y="34" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="bold">Derivation vs. Transfer — Structural Distinction</text>
+
+  <!-- Divider -->
+  <line x1="450" y1="50" x2="450" y2="480" stroke="#30363d" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- === LEFT PANEL: TRANSFER MODEL === -->
+  <text x="225" y="70" text-anchor="middle" fill="#da3633" font-size="13" font-weight="bold">TRANSFER MODEL</text>
+  <text x="225" y="88" text-anchor="middle" fill="#8b949e" font-size="10">Authority moves. P loses what Q gains.</text>
+
+  <!-- P (before transfer) -->
+  <rect x="155" y="110" width="140" height="56" rx="6" fill="#161b22" stroke="#da3633" stroke-width="2"/>
+  <text x="225" y="133" text-anchor="middle" fill="#da3633" font-size="12" font-weight="bold">P</text>
+  <text x="225" y="150" text-anchor="middle" fill="#8b949e" font-size="10">scope: {A, B, C}</text>
+  <text x="225" y="163" text-anchor="middle" fill="#3fb950" font-size="9">● ACTIVE</text>
+
+  <!-- Transfer arrow -->
+  <line x1="225" y1="166" x2="225" y2="210" stroke="#da3633" stroke-width="2" marker-end="url(#arrowTransfer)"/>
+  <text x="234" y="193" fill="#da3633" font-size="10">transfer</text>
+
+  <!-- Q (after transfer) -->
+  <rect x="155" y="210" width="140" height="56" rx="6" fill="#161b22" stroke="#da3633" stroke-width="2"/>
+  <text x="225" y="233" text-anchor="middle" fill="#da3633" font-size="12" font-weight="bold">Q</text>
+  <text x="225" y="250" text-anchor="middle" fill="#8b949e" font-size="10">scope: {A, B, C}</text>
+  <text x="225" y="263" text-anchor="middle" fill="#3fb950" font-size="9">● ACTIVE (independent)</text>
+
+  <!-- P state after transfer -->
+  <rect x="155" y="110" width="140" height="56" rx="6" fill="none" stroke="#30363d" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="60" y="143" fill="#8b949e" font-size="9">P's scope →</text>
+  <text x="60" y="155" fill="#da3633" font-size="9">∅ (transferred)</text>
+
+  <!-- Revoke P — no effect on Q -->
+  <rect x="80" y="285" width="290" height="56" rx="4" fill="#1c1c1c" stroke="#30363d" stroke-width="1"/>
+  <text x="225" y="308" text-anchor="middle" fill="#da3633" font-size="11" font-weight="bold">revoke(P)</text>
+  <text x="225" y="325" text-anchor="middle" fill="#8b949e" font-size="10">Q.state = ACTIVE  ← unchanged</text>
+  <text x="225" y="340" text-anchor="middle" fill="#da3633" font-size="10">Cascade revocation: IMPOSSIBLE</text>
+
+  <!-- Problem callout -->
+  <rect x="80" y="355" width="290" height="75" rx="4" fill="#200c0c" stroke="#da3633" stroke-width="1"/>
+  <text x="225" y="376" text-anchor="middle" fill="#da3633" font-size="11" font-weight="bold">⚠ Authority Ambiguity</text>
+  <text x="225" y="394" text-anchor="middle" fill="#8b949e" font-size="10">Q holds authority with no</text>
+  <text x="225" y="410" text-anchor="middle" fill="#8b949e" font-size="10">traceable relationship to P.</text>
+  <text x="225" y="426" text-anchor="middle" fill="#da3633" font-size="10">ChainIntegrity = FALSE</text>
+
+  <!-- === RIGHT PANEL: DERIVATION MODEL === -->
+  <text x="675" y="70" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="bold">DERIVATION MODEL</text>
+  <text x="675" y="88" text-anchor="middle" fill="#8b949e" font-size="10">Authority scoped and derived. P retains; Q receives subset.</text>
+
+  <!-- P (issuer) -->
+  <rect x="605" y="110" width="140" height="56" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="675" y="133" text-anchor="middle" fill="#3fb950" font-size="12" font-weight="bold">P (issuer)</text>
+  <text x="675" y="150" text-anchor="middle" fill="#8b949e" font-size="10">scope: {A, B, C}</text>
+  <text x="675" y="163" text-anchor="middle" fill="#3fb950" font-size="9">● ACTIVE  (retains scope)</text>
+
+  <!-- Derive arrow -->
+  <line x1="675" y1="166" x2="675" y2="210" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowDerive)"/>
+  <text x="684" y="193" fill="#3fb950" font-size="10">derive</text>
+
+  <!-- Q (derived) -->
+  <rect x="605" y="210" width="140" height="56" rx="6" fill="#161b22" stroke="#388bfd" stroke-width="2"/>
+  <text x="675" y="233" text-anchor="middle" fill="#388bfd" font-size="12" font-weight="bold">Q (derived)</text>
+  <text x="675" y="250" text-anchor="middle" fill="#8b949e" font-size="10">scope: {A, B}  ⊆ P.scope</text>
+  <text x="675" y="263" text-anchor="middle" fill="#8b949e" font-size="9">delegated_from: P.id</text>
+
+  <!-- Revoke P — propagates to Q -->
+  <rect x="530" y="285" width="290" height="56" rx="4" fill="#1c1c1c" stroke="#30363d" stroke-width="1"/>
+  <text x="675" y="308" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">revoke(P)</text>
+  <text x="675" y="325" text-anchor="middle" fill="#da3633" font-size="10">Q.state ← REVOKED  (structural cascade)</text>
+  <text x="675" y="340" text-anchor="middle" fill="#3fb950" font-size="10">Cascade revocation: GUARANTEED</text>
+
+  <!-- Result callout -->
+  <rect x="530" y="355" width="290" height="75" rx="4" fill="#0c1f0c" stroke="#3fb950" stroke-width="1"/>
+  <text x="675" y="376" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">✓ Chain Integrity Preserved</text>
+  <text x="675" y="394" text-anchor="middle" fill="#8b949e" font-size="10">Q's authority is structurally</text>
+  <text x="675" y="410" text-anchor="middle" fill="#8b949e" font-size="10">dependent on P's authority.</text>
+  <text x="675" y="426" text-anchor="middle" fill="#3fb950" font-size="10">ChainIntegrity = TRUE</text>
+
+  <!-- Scope arrow (right panel) showing nesting -->
+  <line x1="760" y1="238" x2="800" y2="238" stroke="#8b949e" stroke-width="1"/>
+  <text x="808" y="232" fill="#8b949e" font-size="9">{A,B} ⊆ {A,B,C}</text>
+  <text x="808" y="244" fill="#3fb950" font-size="9">ScopeContainment ✓</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowTransfer" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#da3633"/>
+    </marker>
+    <marker id="arrowDerive" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+</svg>

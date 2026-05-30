@@ -1,0 +1,127 @@
+<!--
+  DIAGRAM: cascade-revocation.svg
+  TITLE: Cascade Revocation — Propagation Model
+  PURPOSE: Show a five-node derivation tree before and after cascade revocation,
+           with event log entries, atomicity boundary, and the depth-unbounded
+           propagation requirement.
+  RENDERING: SVG, 900×560 viewBox
+-->
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" font-family="monospace, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="560" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text x="450" y="34" text-anchor="middle" fill="#e6edf3" font-size="15" font-weight="bold">Cascade Revocation — Depth-Unbounded Propagation</text>
+  <text x="450" y="52" text-anchor="middle" fill="#8b949e" font-size="10">revoke(A) → all of Derived(A) revoked atomically · no time window of inconsistency</text>
+
+  <!-- === BEFORE STATE (left) === -->
+  <text x="200" y="80" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="bold">BEFORE  revoke(A)</text>
+
+  <!-- Root -->
+  <rect x="150" y="100" width="100" height="46" rx="5" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="200" y="121" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">ROOT</text>
+  <text x="200" y="137" text-anchor="middle" fill="#8b949e" font-size="9">G_root · ACTIVE</text>
+
+  <!-- A -->
+  <rect x="150" y="180" width="100" height="46" rx="5" fill="#161b22" stroke="#388bfd" stroke-width="2"/>
+  <text x="200" y="201" text-anchor="middle" fill="#388bfd" font-size="11" font-weight="bold">A</text>
+  <text x="200" y="217" text-anchor="middle" fill="#8b949e" font-size="9">G_A · ACTIVE</text>
+  <line x1="200" y1="146" x2="200" y2="180" stroke="#3fb950" stroke-width="1.5" marker-end="url(#arrowG)"/>
+
+  <!-- B -->
+  <rect x="70" y="265" width="100" height="46" rx="5" fill="#161b22" stroke="#388bfd" stroke-width="2"/>
+  <text x="120" y="286" text-anchor="middle" fill="#388bfd" font-size="11" font-weight="bold">B</text>
+  <text x="120" y="302" text-anchor="middle" fill="#8b949e" font-size="9">G_B · ACTIVE</text>
+  <line x1="185" y1="226" x2="155" y2="265" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrowB)"/>
+
+  <!-- C -->
+  <rect x="230" y="265" width="100" height="46" rx="5" fill="#161b22" stroke="#388bfd" stroke-width="2"/>
+  <text x="280" y="286" text-anchor="middle" fill="#388bfd" font-size="11" font-weight="bold">C</text>
+  <text x="280" y="302" text-anchor="middle" fill="#8b949e" font-size="9">G_C · ACTIVE</text>
+  <line x1="215" y1="226" x2="255" y2="265" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrowB)"/>
+
+  <!-- D (child of B) -->
+  <rect x="70" y="350" width="100" height="46" rx="5" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <text x="120" y="371" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="bold">D</text>
+  <text x="120" y="387" text-anchor="middle" fill="#8b949e" font-size="9">G_D · ACTIVE</text>
+  <line x1="120" y1="311" x2="120" y2="350" stroke="#388bfd" stroke-width="1.5" marker-end="url(#arrowB)"/>
+
+  <!-- Sibling of A (not revoked) -->
+  <rect x="320" y="180" width="100" height="46" rx="5" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="370" y="201" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">A2</text>
+  <text x="370" y="217" text-anchor="middle" fill="#8b949e" font-size="9">G_A2 · ACTIVE</text>
+  <line x1="230" y1="128" x2="350" y2="180" stroke="#3fb950" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrowG)"/>
+  <text x="305" y="156" fill="#8b949e" font-size="8">sibling (not affected)</text>
+
+  <!-- === REVOCATION TRIGGER === -->
+  <rect x="148" y="178" width="104" height="50" rx="5" fill="#200c0c" stroke="#da3633" stroke-width="2" opacity="0.5"/>
+  <text x="200" y="460" text-anchor="middle" fill="#da3633" font-size="12" font-weight="bold">▶ revoke(A) called</text>
+  <text x="200" y="478" text-anchor="middle" fill="#8b949e" font-size="10">Derived(A) = {B, C, D}</text>
+  <text x="200" y="494" text-anchor="middle" fill="#8b949e" font-size="10">Atomic: all → REVOKED</text>
+
+  <!-- Propagation arrows down -->
+  <line x1="200" y1="226" x2="120" y2="265" stroke="#da3633" stroke-width="2" stroke-dasharray="5,2" marker-end="url(#arrowR)"/>
+  <line x1="200" y1="226" x2="280" y2="265" stroke="#da3633" stroke-width="2" stroke-dasharray="5,2" marker-end="url(#arrowR)"/>
+  <line x1="120" y1="311" x2="120" y2="350" stroke="#da3633" stroke-width="2" stroke-dasharray="5,2" marker-end="url(#arrowR)"/>
+
+  <!-- Atomicity boundary box -->
+  <rect x="58" y="168" width="280" height="240" rx="6" fill="none" stroke="#da3633" stroke-width="1.5" stroke-dasharray="8,4" opacity="0.6"/>
+  <text x="200" y="420" text-anchor="middle" fill="#da3633" font-size="9" opacity="0.8">atomic revocation boundary</text>
+
+  <!-- === AFTER STATE (right) === -->
+  <text x="680" y="80" text-anchor="middle" fill="#e6edf3" font-size="12" font-weight="bold">AFTER  revoke(A)</text>
+
+  <!-- Root (still active) -->
+  <rect x="630" y="100" width="100" height="46" rx="5" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="680" y="121" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">ROOT</text>
+  <text x="680" y="137" text-anchor="middle" fill="#8b949e" font-size="9">G_root · ACTIVE</text>
+
+  <!-- A2 still active -->
+  <rect x="760" y="180" width="100" height="46" rx="5" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="810" y="201" text-anchor="middle" fill="#3fb950" font-size="11" font-weight="bold">A2</text>
+  <text x="810" y="217" text-anchor="middle" fill="#8b949e" font-size="9">G_A2 · ACTIVE</text>
+  <line x1="710" y1="128" x2="785" y2="180" stroke="#3fb950" stroke-width="1" marker-end="url(#arrowG)"/>
+
+  <!-- A REVOKED -->
+  <rect x="630" y="180" width="100" height="46" rx="5" fill="#200c0c" stroke="#da3633" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="680" y="201" text-anchor="middle" fill="#da3633" font-size="11" font-weight="bold">A ✕</text>
+  <text x="680" y="217" text-anchor="middle" fill="#da3633" font-size="9">G_A · REVOKED</text>
+  <line x1="680" y1="146" x2="680" y2="180" stroke="#da3633" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrowR)"/>
+
+  <!-- B REVOKED -->
+  <rect x="550" y="265" width="100" height="46" rx="5" fill="#200c0c" stroke="#da3633" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="600" y="286" text-anchor="middle" fill="#da3633" font-size="11" font-weight="bold">B ✕</text>
+  <text x="600" y="302" text-anchor="middle" fill="#da3633" font-size="9">G_B · REVOKED</text>
+  <line x1="665" y1="226" x2="635" y2="265" stroke="#da3633" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrowR)"/>
+
+  <!-- C REVOKED -->
+  <rect x="710" y="265" width="100" height="46" rx="5" fill="#200c0c" stroke="#da3633" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="760" y="286" text-anchor="middle" fill="#da3633" font-size="11" font-weight="bold">C ✕</text>
+  <text x="760" y="302" text-anchor="middle" fill="#da3633" font-size="9">G_C · REVOKED</text>
+  <line x1="695" y1="226" x2="745" y2="265" stroke="#da3633" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrowR)"/>
+
+  <!-- D REVOKED -->
+  <rect x="550" y="350" width="100" height="46" rx="5" fill="#200c0c" stroke="#da3633" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="600" y="371" text-anchor="middle" fill="#da3633" font-size="11" font-weight="bold">D ✕</text>
+  <text x="600" y="387" text-anchor="middle" fill="#da3633" font-size="9">G_D · REVOKED</text>
+  <line x1="600" y1="311" x2="600" y2="350" stroke="#da3633" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrowR)"/>
+
+  <!-- After summary -->
+  <text x="680" y="460" text-anchor="middle" fill="#3fb950" font-size="11">A2 unaffected (not in Derived(A))</text>
+  <text x="680" y="478" text-anchor="middle" fill="#da3633" font-size="11">A, B, C, D — all REVOKED</text>
+  <text x="680" y="496" text-anchor="middle" fill="#3fb950" font-size="11">RevocationPropagation ✓</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowG" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowB" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#388bfd"/>
+    </marker>
+    <marker id="arrowR" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L7,3 z" fill="#da3633"/>
+    </marker>
+  </defs>
+</svg>
