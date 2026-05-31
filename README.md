@@ -111,7 +111,7 @@ Chain integrity is therefore not an addition to AMO Core — it is the mathemati
 
 ## Citation
 
-> Rubio Albacete, R. (2025). *Chain Integrity in Autonomous Governance Systems*. AMO Research Series. Zenodo. [https://zenodo.org/communities/amo_research/](https://zenodo.org/communities/amo_research/)
+> Rubio Albacete, R. (2025). *Chain Integrity in Autonomous Governance Systems*. AMO Research Series. Zenodo. https://doi.org/10.5281/zenodo.20480295
 
 ---
 
